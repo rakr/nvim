@@ -25,6 +25,20 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
+
+-- Force Apex filetype detection
+vim.filetype.add({
+  extension = {
+    cls = "apex",
+    trigger = "apex",
+    apex = "apex",
+  },
+  filename = {
+    ["*.cls"] = "apex",
+    ["*.trigger"] = "apex",
+  },
+})
+
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
