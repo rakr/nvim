@@ -1,17 +1,19 @@
 local options = {
   ensure_installed = {
     -- Add your languages here
+    "apex",
     "lua",
-    "vim", 
+
+    "vim",
     "vimdoc",
     -- etc...
   },
-  
+
   highlight = {
     enable = true,
     use_languagetree = true,
   },
-  
+
   indent = { enable = true },
 }
 
@@ -23,7 +25,7 @@ parser_config.apex = {
   -- parser configuration here
 }
 
--- Add SOQL parser  
+-- Add SOQL parser
 parser_config.soql = {
   -- parser configuration here
 }
