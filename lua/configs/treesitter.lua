@@ -1,12 +1,24 @@
 local options = {
   ensure_installed = {
-    -- Add your languages here
-    "apex",
+    -- Core
     "lua",
-
     "vim",
     "vimdoc",
-    -- etc...
+
+    -- Web
+    "html",
+    "css",
+    "javascript",
+    "typescript",
+
+    -- Config
+    "toml",
+    "yaml",
+    "json",
+
+    -- Salesforce
+    "apex",
+    "soql",
   },
 
   highlight = {
@@ -17,18 +29,27 @@ local options = {
   indent = { enable = true },
 }
 
--- Add custom parser configurations before setup
+-- Register custom parsers
 local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
 
--- Add Apex parser
 parser_config.apex = {
-  -- parser configuration here
+  install_info = {
+    url = "https://github.com/aheber/tree-sitter-sfapex",
+    files = { "src/parser.c" },
+    branch = "main",
+    location = "apex",
+  },
+  filetype = "apex",
 }
 
--- Add SOQL parser
 parser_config.soql = {
-  -- parser configuration here
+  install_info = {
+    url = "https://github.com/aheber/tree-sitter-soql",
+    files = { "src/parser.c" },
+    branch = "main",
+    location = "soql",
+  },
+  filetype = "soql",
 }
 
--- Setup treesitter
 require("nvim-treesitter.configs").setup(options)
