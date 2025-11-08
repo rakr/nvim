@@ -8,6 +8,7 @@ return {
       "typescript-language-server", -- TypeScript/JavaScript LSP
       "eslint-lsp", -- ESLint integration (optional but recommended)
       "eslint_d", -- Fast ESLint daemon for formatting
+      "json-lsp",
       -- Add other tools as needed
     },
   },

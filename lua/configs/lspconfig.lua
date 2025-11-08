@@ -1,10 +1,70 @@
 require("nvchad.configs.lspconfig").defaults()
+local nvlsp = require "nvchad.configs.lspconfig"
 
--- Standard servers using the new API
-local servers = { "html", "cssls", "ts_ls", "eslint", "taplo" }
+-- Standard servers using the new vim.lsp API
+local servers = { "html", "cssls", "taplo", "ts_ls", "eslint" }
 vim.lsp.enable(servers)
 
--- Setup custom Apex LSP
+-- TypeScript with enhanced settings
+local ts_ls_config = {
+  name = "ts_ls",
+  cmd = { "typescript-language-server", "--stdio" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  root_markers = { "package.json", "tsconfig.json", "jsconfig.json", ".git" },
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+  init_options = {
+    preferences = {
+      disableSuggestions = false,
+      includeInlayParameterNameHints = "all",
+      includeInlayParameterNameHintsWhenArgumentMatchesName = true,
+      includeInlayFunctionParameterTypeHints = true,
+      includeInlayVariableTypeHints = true,
+      includeInlayPropertyDeclarationTypeHints = true,
+      includeInlayFunctionLikeReturnTypeHints = true,
+      includeInlayEnumMemberValueHints = true,
+    },
+  },
+}
+vim.lsp.config("ts_ls", ts_ls_config)
+vim.lsp.enable "ts_ls"
+
+-- ESLint with code actions
+local eslint_config = {
+  name = "eslint",
+  cmd = { "vscode-eslint-language-server", "--stdio" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  root_markers = { ".eslintrc", ".eslintrc.js", ".eslintrc.json", "package.json" },
+  on_attach = function(client, bufnr)
+    nvlsp.on_attach(client, bufnr)
+    vim.api.nvim_create_autocmd("BufWritePre", {
+      buffer = bufnr,
+      command = "EslintFixAll",
+    })
+  end,
+  capabilities = nvlsp.capabilities,
+}
+vim.lsp.config("eslint", eslint_config)
+vim.lsp.enable "eslint"
+
+-- JSON LSP with SchemaStore (using new API)
+local jsonls_config = {
+  name = "jsonls",
+  cmd = { "vscode-json-language-server", "--stdio" },
+  filetypes = { "json", "jsonc" },
+  root_markers = { "package.json", ".git" },
+  settings = {
+    json = {
+      schemas = require("schemastore").json.schemas(),
+      validate = { enable = true },
+    },
+  },
+}
+
+vim.lsp.config("jsonls", jsonls_config)
+vim.lsp.enable "jsonls"
+
+-- Setup custom Apex LSP (this still needs the old API for custom servers)
 local lspconfig = require "lspconfig"
 local configs = require "lspconfig.configs"
 
@@ -30,7 +90,6 @@ if vim.loop.fs_stat(apex_jar) then
 
   -- Setup the server
   lspconfig.apex_ls.setup {
-    -- Optional: Add NvChad's default on_attach and capabilities
     on_attach = require("nvchad.configs.lspconfig").on_attach,
     capabilities = require("nvchad.configs.lspconfig").capabilities,
   }

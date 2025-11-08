@@ -25,19 +25,44 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
-
--- Force Apex filetype detection
-vim.filetype.add({
+-- Custom filetype detection
+vim.filetype.add {
+  -- Extensions
   extension = {
+    -- Apex (Salesforce)
     cls = "apex",
     trigger = "apex",
     apex = "apex",
+
+    -- JavaScript/TypeScript variants
+    mjs = "javascript",
+    cjs = "javascript",
+
+    -- Config files that should be JSON
+    jsonc = "jsonc",
   },
+
+  -- Specific filenames
   filename = {
+    -- Apex
     ["*.cls"] = "apex",
     ["*.trigger"] = "apex",
+
+    -- JSON config files (with comments)
+    [".eslintrc.json"] = "jsonc",
+    ["tsconfig.json"] = "jsonc",
+    ["jsconfig.json"] = "jsonc",
+    [".prettierrc"] = "json",
+    [".babelrc"] = "json",
   },
-})
+
+  -- Pattern matching
+  pattern = {
+    ["tsconfig*.json"] = "jsonc",
+    ["*.config.js"] = "javascript",
+    ["*.config.ts"] = "typescript",
+  },
+}
 
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
