@@ -5,6 +5,9 @@ return {
       "taplo", -- TOML LSP and formatter
       "stylua", -- Lua formatter (you're using this)
       "prettier", -- HTML/CSS formatter (you're using this)
+      "typescript-language-server", -- TypeScript/JavaScript LSP
+      "eslint-lsp", -- ESLint integration (optional but recommended)
+      "eslint_d", -- Fast ESLint daemon for formatting
       -- Add other tools as needed
     },
   },

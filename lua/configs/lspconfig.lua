@@ -1,7 +1,7 @@
 require("nvchad.configs.lspconfig").defaults()
 
 -- Standard servers using the new API
-local servers = { "html", "cssls", "taplo" }
+local servers = { "html", "cssls", "ts_ls", "eslint", "taplo" }
 vim.lsp.enable(servers)
 
 -- Setup custom Apex LSP
