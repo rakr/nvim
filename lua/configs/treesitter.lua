@@ -18,7 +18,7 @@ local options = {
 
     -- Salesforce
     "apex",
-    "soql",
+    "soql", -- Commented out due to installation issues
   },
 
   highlight = {
@@ -35,19 +35,17 @@ local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
 parser_config.apex = {
   install_info = {
     url = "https://github.com/aheber/tree-sitter-sfapex",
-    files = { "src/parser.c" },
+    files = { "apex/src/parser.c" },
     branch = "main",
-    location = "apex",
   },
   filetype = "apex",
 }
 
 parser_config.soql = {
   install_info = {
-    url = "https://github.com/aheber/tree-sitter-soql",
-    files = { "src/parser.c" },
+    url = "https://github.com/aheber/tree-sitter-sfapex",
+    files = { "soql/src/parser.c" },
     branch = "main",
-    location = "soql",
   },
   filetype = "soql",
 }
