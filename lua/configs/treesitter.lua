@@ -33,7 +33,6 @@ local options = {
     "javascript",
     "typescript",
     "tsx",
-    "jsx",
 
     -- Config
     "toml",
