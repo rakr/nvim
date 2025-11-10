@@ -33,6 +33,8 @@ vim.filetype.add {
     cls = "apex",
     trigger = "apex",
     apex = "apex",
+    soql = "soql",
+    sosl = "sosl",
 
     -- JavaScript/TypeScript variants
     mjs = "javascript",

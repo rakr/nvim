@@ -19,7 +19,15 @@ parser_config.soql = {
   filetype = "soql",
 }
 
--- THEN setup Treesitter
+parser_config.sosl = {
+  install_info = {
+    url = "https://github.com/aheber/tree-sitter-sfapex",
+    files = { "sosl/src/parser.c" },
+    branch = "main",
+  },
+  filetype = "sosl",
+}
+
 local options = {
   ensure_installed = {
     -- Core
@@ -43,6 +51,7 @@ local options = {
     -- Salesforce
     "apex",
     "soql",
+    "sosl",
   },
 
   highlight = {
