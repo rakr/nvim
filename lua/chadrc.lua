@@ -12,12 +12,21 @@ M.base46 = {
 
   hl_override = {
     Comment = { italic = true },
-    ["@comment"] = { italic = true },
+    -- ["@comment"] = { italic = true },
     ["@keyword"] = { fg = "white" },
     ["@keyword.modifier"] = { fg = "base0E" },
     Type = { fg = "dark_purple" },
     NeoTreeNormal = { bg = "darker_black" },
     NeoTreeNormalNC = { bg = "darker_black" },
+
+    -- Add Neogit overrides here:
+    NeogitDiffAdd = { fg = "green", bg = "black" },
+    NeogitDiffDelete = { fg = "red", bg = "black" },
+    NeogitDiffContext = { fg = "light_grey", bg = "black" },
+    NeogitHunkHeader = { fg = "blue", bg = "one_bg2", bold = true },
+    NeogitDiffAddHighlight = { fg = "green", bg = "one_bg" },
+    NeogitDiffDeleteHighlight = { fg = "red", bg = "one_bg" },
+    NeogitDiffContextHighlight = { fg = "white", bg = "black" },
   },
   hl_add = {
     ["@attribute"] = { fg = "orange" },

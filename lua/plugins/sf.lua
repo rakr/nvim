@@ -15,27 +15,6 @@ return {
 
     local sf = require "sf"
 
-    -- Target org management
-    --
-    -- vim.keymap.set("n", "<leader>ss", sf.set_target_org, { desc = "SF: Set target org" })
-    -- vim.keymap.set("n", "<leader>sg", sf.set_global_target_org, { desc = "SF: Set global target org" })
-    --
-    -- -- File operations
-    -- vim.keymap.set("n", "<leader>sp", sf.push, { desc = "SF: Push file to org" })
-    -- vim.keymap.set("n", "<leader>sr", sf.retrieve, { desc = "SF: Retrieve file from org" })
-    --
-    -- -- Testing
-    -- vim.keymap.set("n", "<leader>st", sf.run_current_test, { desc = "SF: Run current test" })
-    -- vim.keymap.set("n", "<leader>sT", sf.run_all_tests_in_this_file, { desc = "SF: Run all tests in file" })
-    --
-    -- -- Terminal
-    -- vim.keymap.set("n", "<leader>sc", sf.cancel, { desc = "SF: Cancel current operation" })
-    -- vim.keymap.set("n", "<leader>so", sf.toggle_term, { desc = "SF: Toggle terminal" })
-    --
-    -- -- Org info
-    -- vim.keymap.set("n", "<leader>sf", sf.fetch_org_list, { desc = "SF: Fetch orgs info" })
-
-    -- Common hotkeys for all files;
     vim.keymap.set("n", "<leader>ss", sf.set_target_org, { desc = "set target_org current workspace" })
     vim.keymap.set("n", "<leader>sS", sf.set_global_target_org, { desc = "set global target_org" })
     vim.keymap.set("n", "<leader>sf", sf.fetch_org_list, { desc = "fetch orgs info" })
