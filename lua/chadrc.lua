@@ -33,12 +33,33 @@ M.base46 = {
     ["@keyword.modifier"] = { fg = "purple", bold = true },
     ["@keyword.soql"] = { fg = "base0A", bold = true },
   },
+  -- changed_themes = {
+  --   github_dark = {
+  --     base_16 = {
+  --       base00 = "#0d1117",
+  --     },
+  --     base_30 = {
+  --       black = "#0d1117",
+  --     },
+  --   },
+  -- },
 }
 
 -- M.nvdash = { load_on_startup = true }
 M.ui = {
   tabufline = {
     lazyload = false,
+  },
+  statusline = {
+    theme = "vscode_colored",
+    order = { "mode", "file", "git", "%=", "lsp_msg", "diagnostics", "lsp", "cwd", "cursor" },
+    modules = {},
+  },
+  nvdash = {
+    load_on_startup = true,
+    header = {
+      "header",
+    },
   },
 }
 return M

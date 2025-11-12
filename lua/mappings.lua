@@ -8,12 +8,27 @@ map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 map("n", "<leader>ww", ":set wrap!<CR>", { desc = "Toggle wrapping" })
 
+-- Navigate between splits
+map("n", "<M-Left>", "<C-w>h", { desc = "Move to left split" })
+map("n", "<M-Right>", "<C-w>l", { desc = "Move to right split" })
+map("n", "<M-Up>", "<C-w>k", { desc = "Move to upper split" })
+map("n", "<M-Down>", "<C-w>j", { desc = "Move to lower split" })
+
+-- Resize splits
+map("n", "<M-S-Left>", "<C-w><", { desc = "Decrease split width" })
+map("n", "<M-S-Right>", "<C-w>>", { desc = "Increase split width" })
+map("n", "<M-S-Up>", "<C-w>-", { desc = "Decrease split height" })
+map("n", "<M-S-Down>", "<C-w>+", { desc = "Increase split height" })
+
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
-map("n", "<leader>e", ":Neotree toggle source=filesystem<CR>", { desc = "Open file explorer" })
-map("n", "<leader>b", ":Neotree toggle source=buffers<CR>", { desc = "Open buffer explorer" })
-map("n", "<leader>g", ":Neotree toggle source=git_status<CR>", { desc = "Open git explorer" })
 
 vim.keymap.del("n", "<leader>h")
+
+map("n", "<M-h>", function()
+  require("nvchad.term").toggle { pos = "sp", id = "horizontal_term" }
+end, { desc = "Toggle horizontal terminal" })
+
+-- Theme picker
 map("n", "<leader>th", function()
-  require("nvchad.term").new { pos = "sp" }
-end, { desc = "Terminal horizontal" })
+  require("nvchad.themes").open { style = "flat" }
+end, { desc = "Open theme picker compact" })
