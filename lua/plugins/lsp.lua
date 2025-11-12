@@ -9,6 +9,7 @@ return {
       "eslint-lsp", -- ESLint integration (optional but recommended)
       "eslint_d", -- Fast ESLint daemon for formatting
       "json-lsp",
+      "tailwindcss-language-server", -- TailwindCSS LSP
       -- Add other tools as needed
     },
   },
