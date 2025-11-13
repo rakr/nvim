@@ -1,17 +1,20 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    css = { "prettier" },
-    html = { "prettier" },
-    javascript = { "prettier", "eslint_d" },
-    typescript = { "prettier", "eslint_d" },
-    javascriptreact = { "prettier", "eslint_d" },
-    typescriptreact = { "prettier", "eslint_d" },
+    css = { "prettier", "rustywind" },
+    html = { "prettier", "rustywind" },
+    javascript = { "prettier", "eslint_d", "rustywind" },
+    typescript = { "prettier", "eslint_d", "rustywind" },
+    javascriptreact = { "prettier", "eslint_d", "rustywind" },
+    typescriptreact = { "prettier", "eslint_d", "rustywind" },
     json = { "prettier" },
     yaml = { "prettier" },
     markdown = { "prettier" },
     toml = { "taplo" },
     apex = { "prettier_apex" },
+    vue = { "prettier", "rustywind" },
+    svelte = { "prettier", "rustywind" },
+    astro = { "prettier", "rustywind" },
   },
 
   format_on_save = {
@@ -28,6 +31,11 @@ local options = {
         "--stdin-filepath",
         "$FILENAME",
       },
+      stdin = true,
+    },
+    rustywind = {
+      command = "rustywind",
+      args = { "--stdin" },
       stdin = true,
     },
   },

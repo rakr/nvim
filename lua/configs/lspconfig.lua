@@ -65,8 +65,7 @@ vim.lsp.config("jsonls", jsonls_config)
 vim.lsp.enable "jsonls"
 
 -- TailwindCSS LSP with enhanced settings
-local tailwindcss_config = {
-  name = "tailwindcss",
+vim.lsp.config.tailwindcss = {
   cmd = { "tailwindcss-language-server", "--stdio" },
   filetypes = {
     "html",
@@ -118,8 +117,7 @@ local tailwindcss_config = {
   },
 }
 
-vim.lsp.config("tailwindcss", tailwindcss_config)
-vim.lsp.enable "tailwindcss"
+vim.lsp.enable('tailwindcss')
 
 -- Setup custom Apex LSP (this still needs the old API for custom servers)
 local lspconfig = require "lspconfig"
