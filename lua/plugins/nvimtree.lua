@@ -1,4 +1,7 @@
 return {
-  -- disable default nvim-tree
-  { "nvim-tree/nvim-tree.lua", enabled = false },
+  {
+    "nvim-tree/nvim-tree.lua",
+    enabled = false,
+    cond = false,
+  },
 }
