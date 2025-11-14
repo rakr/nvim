@@ -1,11 +1,11 @@
 require("nvchad.configs.lspconfig").defaults()
 local nvlsp = require "nvchad.configs.lspconfig"
 
--- Standard servers using the new vim.lsp API
-local servers = { "html", "cssls", "taplo", "ts_ls", "eslint" }
-vim.lsp.enable(servers)
+-- Standard servers with default config
+local simple_servers = { "html", "cssls", "taplo" }
+vim.lsp.enable(simple_servers)
 
--- TypeScript with enhanced settings
+-- TypeScript with enhanced settings (inlay hints)
 local ts_ls_config = {
   name = "ts_ls",
   cmd = { "typescript-language-server", "--stdio" },
