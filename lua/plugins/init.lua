@@ -7,6 +7,8 @@ return {
     end,
   },
 
+  { "nvim-telescope/telescope-symbols.nvim" },
+
   --  test new blink
   { import = "nvchad.blink.lazyspec" },
 }
