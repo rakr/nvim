@@ -38,3 +38,25 @@ end, { desc = "Toggle horizontal terminal" })
 map("n", "<leader>th", function()
   require("nvchad.themes").open { style = "flat" }
 end, { desc = "Open theme picker compact" })
+
+-- Quickfix navigation
+map("n", "]q", "<cmd>cnext<cr>", { desc = "Next quickfix item" })
+map("n", "[q", "<cmd>cprev<cr>", { desc = "Previous quickfix item" })
+map("n", "<leader>qo", "<cmd>copen<cr>", { desc = "Open quickfix list" })
+map("n", "<leader>qc", "<cmd>cclose<cr>", { desc = "Close quickfix list" })
+map("n", "<leader>qd", function()
+  vim.diagnostic.setqflist()
+  vim.cmd "copen"
+end, { desc = "Diagnostics to quickfix" })
+
+-- Location list (per-window quickfix)
+map("n", "]l", function()
+  pcall(function() vim.cmd("lnext") end)
+end, { desc = "Next location item" })
+map("n", "[l", function()
+  pcall(function() vim.cmd("lprev") end)
+end, { desc = "Previous location item" })
+map("n", "<leader>ll", function()
+  pcall(function() vim.cmd("lopen") end)
+end, { desc = "Open location list" })
+map("n", "<leader>lc", "<cmd>lclose<cr>", { desc = "Close location list" })
