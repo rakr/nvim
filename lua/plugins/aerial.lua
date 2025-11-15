@@ -12,5 +12,20 @@ return {
     },
     highlight_on_hover = false,
     attach_mode = "global",
+    backends = { "treesitter", "lsp", "markdown", "asciidoc", "man" },
+    -- Show more symbol types
+    filter_kind = {
+      "Class",
+      "Constructor",
+      "Enum",
+      "Function",
+      "Interface",
+      "Module",
+      "Method",
+      "Struct",
+      "Variable",
+      "Field",
+      "Property",
+    },
   },
 }
