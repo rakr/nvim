@@ -22,14 +22,13 @@ map("n", "<M-S-Down>", "<C-w>+", { desc = "Increase split height" })
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
--- Disable NvChad's default nvim-tree mappings and remap to NeoTree
+-- Disable NvChad's default nvim-tree mappings
 vim.keymap.del("n", "<leader>h")
 vim.keymap.del("n", "<leader>e")
 vim.keymap.del("n", "<C-n>")
 
--- Override with NeoTree
-map("n", "<C-n>", "<cmd>Neotree toggle<cr>", { desc = "Toggle file explorer" })
-map("n", "<leader>e", "<cmd>Neotree focus<cr>", { desc = "Focus file explorer" })
+-- Override with NeoTree toggle
+map("n", "<C-n>", "<cmd>Neotree toggle source=filesystem<cr>", { desc = "Toggle File Explorer" })
 
 map("n", "<M-h>", function()
   require("nvchad.term").toggle { pos = "sp", id = "horizontal_term" }
