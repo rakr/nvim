@@ -8,7 +8,7 @@ local M = {}
 M.base46 = {
   theme = "github_dark",
   transparency = false,
-  -- theme_toggle = { "seoul256_light", "github_light" },
+  theme_toggle = { "github_dark", "github_light" },
 
   hl_override = {
     Comment = { italic = true },
