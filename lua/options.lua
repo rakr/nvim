@@ -17,3 +17,7 @@ o.clipboard = "unnamedplus" -- Use system clipboard
 o.undofile = true -- Persistent undo
 o.ignorecase = true -- Case insensitive search
 o.smartcase = true -- Unless capital letters used
+
+-- Show invisible characters
+o.list = true -- Enable display of invisible characters
+o.listchars = "tab:→ ,lead:·,trail:·,nbsp:␣,extends:»,precedes:«" -- Characters to show
