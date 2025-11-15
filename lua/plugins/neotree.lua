@@ -9,10 +9,6 @@ return {
     { "<leader>eb", "<cmd>Neotree toggle source=buffers<cr>", desc = "Buffer Explorer" },
     { "<leader>eg", "<cmd>Neotree toggle source=git_status<cr>", desc = "Git Explorer" },
   },
-  opts = {
-    close_if_last_window = true,
-    filesystem = { follow_current_file = true, filtered_items = { hide_dotfiles = false } },
-  },
   config = function()
     require "configs.neotree"
   end,

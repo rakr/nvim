@@ -1,4 +1,5 @@
 require("neo-tree").setup {
+  close_if_last_window = true, -- Auto-close when it's the last window
   sources = { "filesystem", "buffers", "git_status" },
   source_selector = {
     winbar = true, -- or statusline = true for older versions
@@ -7,6 +8,7 @@ require("neo-tree").setup {
     show_separator_on_edge = true,
   },
   filesystem = {
+    follow_current_file = { enabled = true }, -- Highlight current file
     filtered_items = { hide_dotfiles = false, hide_gitignored = false },
   },
   default_component_configs = {
