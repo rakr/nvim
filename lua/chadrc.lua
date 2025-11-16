@@ -18,19 +18,39 @@ M.base46 = {
     Type = { fg = "dark_purple" },
     NeoTreeNormal = { bg = "darker_black" },
     NeoTreeNormalNC = { bg = "darker_black" },
-    -- Add Neogit overrides here:
-    NeogitDiffAdd = { fg = "green", bg = "black" },
-    NeogitDiffDelete = { fg = "red", bg = "black" },
-    NeogitDiffContext = { fg = "light_grey", bg = "black" },
-    NeogitHunkHeader = { fg = "blue", bg = "one_bg2", bold = true },
-    NeogitDiffAddHighlight = { fg = "green", bg = "one_bg" },
-    NeogitDiffDeleteHighlight = { fg = "red", bg = "one_bg" },
-    NeogitDiffContextHighlight = { fg = "white", bg = "black" },
   },
   hl_add = {
     ["@attribute"] = { fg = "orange" },
     ["@keyword.modifier"] = { fg = "purple", bold = true },
     ["@keyword.soql"] = { fg = "base0A", bold = true },
+    -- Neogit highlights
+    -- Section headers
+    NeogitChangeModified = { fg = "yellow", bold = true },
+    NeogitSectionHeader = { fg = "blue", bold = true },
+    NeogitUnstagedchanges = { fg = "orange", bold = true },
+    NeogitStagedchanges = { fg = "green", bold = true },
+    NeogitUntrackedfiles = { fg = "red", bold = true },
+
+    -- File status labels (the "modified", "new file", etc. text)
+    NeogitChangeAdded = { fg = "green", bold = true },
+    NeogitChangeDeleted = { fg = "red", bold = true },
+    NeogitChangeRenamed = { fg = "purple", bold = true },
+    NeogitChangeUpdated = { fg = "cyan", bold = true },
+    NeogitChangeNewFile = { fg = "vibrant_green", bold = true },
+
+    -- Diff lines
+    NeogitDiffAdd = { fg = "white", bg = "#1a3d2e" },
+    NeogitDiffDelete = { fg = "white", bg = "#4a1f1f" },
+    NeogitDiffContext = { fg = "light_grey" },
+
+    -- Diff lines when highlighted
+    NeogitDiffAddHighlight = { fg = "white", bg = "#1f4f3a", bold = true },
+    NeogitDiffDeleteHighlight = { fg = "white", bg = "#5f2f2f", bold = true },
+    NeogitDiffContextHighlight = { fg = "white", bg = "one_bg" },
+
+    -- Hunk headers
+    NeogitHunkHeader = { fg = "blue", bg = "one_bg2", bold = true },
+    NeogitHunkHeaderHighlight = { fg = "blue", bg = "one_bg3", bold = true },
   },
   -- changed_themes = {
   --   github_dark = {

@@ -5,7 +5,7 @@ require("neo-tree").setup {
     winbar = true, -- or statusline = true for older versions
     content_layout = "center",
     tabs_layout = "equal",
-    show_separator_on_edge = true,
+    show_separatoron_edge = false,
   },
   filesystem = {
     follow_current_file = { enabled = true }, -- Highlight current file

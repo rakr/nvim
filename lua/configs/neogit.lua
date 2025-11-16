@@ -1,7 +1,9 @@
+local colors = require("base46").get_theme_tb "base_30"
+
 require("neogit").setup {
   -- Kind of window to open
   -- Options: "tab", "split", "vsplit", "floating", "auto"
-  kind = "tab",
+  kind = "split",
 
   -- Customize signs in the status buffer
   signs = {
@@ -16,7 +18,7 @@ require("neogit").setup {
     -- If you install diffview.nvim, set this to true
     diffview = true,
     -- Telescope integration for refs, remotes, etc.
-    telescope = nil,
+    telescope = true,
   },
 
   -- Customize sections shown in Neogit buffer
@@ -147,4 +149,42 @@ require("neogit").setup {
 
   -- Disable insert mode when opening commit editor
   disable_insert_on_commit = "auto", -- true, false, "auto"
+
+  highlight = {
+    italic = false,
+    bold = true,
+    underline = false,
+
+    bg0 = colors.black,
+    bg1 = colors.darker_black,
+    bg2 = colors.one_bg,
+    bg3 = colors.one_bg2,
+
+    grey = colors.grey,
+    white = colors.white,
+
+    red = colors.red,
+    bg_red = colors.statusline_bg,
+    line_red = colors.statusline_bg,
+
+    orange = colors.orange,
+    bg_orange = colors.statusline_bg,
+
+    yellow = colors.yellow,
+    bg_yellow = colors.statusline_bg,
+
+    green = colors.green,
+    bg_green = colors.statusline_bg,
+    line_green = colors.statusline_bg,
+
+    cyan = colors.cyan,
+    bg_cyan = colors.statusline_bg,
+
+    blue = colors.blue,
+    bg_blue = colors.statusline_bg,
+
+    purple = colors.purple,
+    bg_purple = colors.statusline_bg,
+    md_purple = colors.purple,
+  },
 }
