@@ -6,15 +6,17 @@
 local M = {}
 
 M.base46 = {
-  theme = "github_dark",
+  theme = "blossom_light",
   transparency = false,
-  theme_toggle = { "github_dark", "github_light" },
+  theme_toggle = { "blossom_light", "blossom_light" },
 
   hl_override = {
     Comment = { italic = true },
-    -- ["@comment"] = { italic = true },
+    ["@comment"] = { italic = true },
     ["@keyword"] = { fg = "white" },
     ["@keyword.modifier"] = { fg = "base0E" },
+    ["@markup.strong"] = { bold = true },
+    ["@markup.heading"] = { bold = true },
     Type = { fg = "dark_purple" },
     NeoTreeNormal = { bg = "darker_black" },
     NeoTreeNormalNC = { bg = "darker_black" },
@@ -88,13 +90,6 @@ M.ui = {
     style = "flat_dark", -- default/flat_light/flat_dark/atom/atom_colored
     format_colors = {
       lsp = true,
-    },
-  },
-
-  nvdash = {
-    load_on_startup = true,
-    header = {
-      "header",
     },
   },
 }

@@ -11,6 +11,15 @@ require("neo-tree").setup {
     follow_current_file = { enabled = true }, -- Highlight current file
     filtered_items = { hide_dotfiles = false, hide_gitignored = false },
   },
+  indent = {
+    indent_size = 1,
+    padding = 1,
+    with_markers = true,
+    indent_marker = ".", -- │",
+    with_expanders = true,
+    expander_collapsed = " ",
+    expander_expanded = " ",
+  },
   default_component_configs = {
     git_status = {
       symbols = {
