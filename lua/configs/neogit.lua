@@ -135,7 +135,10 @@ require("neogit").setup {
 
   -- Telescope integration settings (if you use telescope)
   telescope_sorter = function()
-    return require("telescope").extensions.fzf.native_fzf_sorter()
+    local ok, telescope = pcall(require, "telescope")
+    if ok and telescope.extensions.fzf then
+      return telescope.extensions.fzf.native_fzf_sorter()
+    end
   end,
 
   -- Use default highlighting or integrate with your theme

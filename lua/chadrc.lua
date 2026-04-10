@@ -1,14 +1,29 @@
+---@diagnostic disable: missing-fields, assign-type-mismatch
 -- This file needs to have same structure as nvconfig.lua
 -- https://github.com/NvChad/ui/blob/v3.0/lua/nvconfig.lua
 -- Please read that file to know all available options :(
 
+-- Detect macOS system appearance
+local function is_dark_mode()
+  local handle = io.popen "defaults read -g AppleInterfaceStyle 2>/dev/null"
+  if handle then
+    local result = handle:read "*a"
+    handle:close()
+    return result:match "Dark" ~= nil
+  end
+  return false
+end
+
 ---@type ChadrcConfig
 local M = {}
 
+local dark_theme = "blossom_light"
+local light_theme = "blossom_light"
+
 M.base46 = {
-  theme = "blossom_light",
+  theme = is_dark_mode() and dark_theme or light_theme,
   transparency = false,
-  theme_toggle = { "blossom_light", "blossom_light" },
+  theme_toggle = { dark_theme, light_theme },
 
   hl_override = {
     Comment = { italic = true },
@@ -40,30 +55,20 @@ M.base46 = {
     NeogitChangeUpdated = { fg = "cyan", bold = true },
     NeogitChangeNewFile = { fg = "vibrant_green", bold = true },
 
-    -- Diff lines
-    NeogitDiffAdd = { fg = "white", bg = "#1a3d2e" },
-    NeogitDiffDelete = { fg = "white", bg = "#4a1f1f" },
+    -- Diff lines (light-theme friendly)
+    NeogitDiffAdd = { fg = "#1a7f37", bg = "#dafbe1" },
+    NeogitDiffDelete = { fg = "#cf222e", bg = "#ffebe9" },
     NeogitDiffContext = { fg = "light_grey" },
 
     -- Diff lines when highlighted
-    NeogitDiffAddHighlight = { fg = "white", bg = "#1f4f3a", bold = true },
-    NeogitDiffDeleteHighlight = { fg = "white", bg = "#5f2f2f", bold = true },
-    NeogitDiffContextHighlight = { fg = "white", bg = "one_bg" },
+    NeogitDiffAddHighlight = { fg = "#1a7f37", bg = "#aceebb", bold = true },
+    NeogitDiffDeleteHighlight = { fg = "#cf222e", bg = "#ffd7d5", bold = true },
+    NeogitDiffContextHighlight = { bg = "one_bg" },
 
     -- Hunk headers
     NeogitHunkHeader = { fg = "blue", bg = "one_bg2", bold = true },
     NeogitHunkHeaderHighlight = { fg = "blue", bg = "one_bg3", bold = true },
   },
-  -- changed_themes = {
-  --   github_dark = {
-  --     base_16 = {
-  --       base00 = "#0d1117",
-  --     },
-  --     base_30 = {
-  --       black = "#0d1117",
-  --     },
-  --   },
-  -- },
 }
 
 M.nvdash = {

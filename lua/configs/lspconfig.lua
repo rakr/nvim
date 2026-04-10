@@ -119,14 +119,43 @@ vim.lsp.config.tailwindcss = {
 
 vim.lsp.enable('tailwindcss')
 
--- Setup custom Apex LSP (this still needs the old API for custom servers)
-local lspconfig = require "lspconfig"
-local configs = require "lspconfig.configs"
+-- Markdown-Oxide (wiki-links, references, Obsidian vault support)
+vim.lsp.config("markdown_oxide", {
+  cmd = { "markdown-oxide" },
+  filetypes = { "markdown" },
+  root_markers = { ".obsidian", ".git" },
+  on_attach = function(client, bufnr)
+    nvlsp.on_attach(client, bufnr)
+    -- Enable completion for wiki-links triggered by [[
+    if client.server_capabilities.completionProvider then
+      vim.bo[bufnr].completefunc = "v:lua.vim.lsp.omnifunc"
+    end
+    -- Daily note command
+    vim.api.nvim_buf_create_user_command(bufnr, "Daily", function()
+      local offset = vim.v.count
+      local cmd_str = "today"
+      if offset > 0 then
+        cmd_str = tostring(offset) .. ":" .. cmd_str
+      end
+      client:exec_cmd({ title = "daily", command = "jump", arguments = { cmd_str } })
+    end, { desc = "Open today's daily note (use count for offset, e.g. 1Daily for tomorrow)" })
+  end,
+  capabilities = vim.tbl_deep_extend("force", nvlsp.capabilities, {
+    workspace = {
+      didChangeWatchedFiles = {
+        dynamicRegistration = true,
+      },
+    },
+  }),
+})
+vim.lsp.enable "markdown_oxide"
 
--- Check if jar exists
+-- Apex LSP (custom server, uses lspconfig for registration)
 local apex_jar = vim.fn.expand "~/.config/salesforce/apex-jorje-lsp.jar"
-if vim.loop.fs_stat(apex_jar) then
-  -- Register custom apex_ls configuration
+if vim.uv.fs_stat(apex_jar) then
+  local lspconfig = require "lspconfig"
+  local configs = require "lspconfig.configs"
+
   if not configs.apex_ls then
     configs.apex_ls = {
       default_config = {
@@ -143,10 +172,9 @@ if vim.loop.fs_stat(apex_jar) then
     }
   end
 
-  -- Setup the server
   lspconfig.apex_ls.setup {
-    on_attach = require("nvchad.configs.lspconfig").on_attach,
-    capabilities = require("nvchad.configs.lspconfig").capabilities,
+    on_attach = nvlsp.on_attach,
+    capabilities = nvlsp.capabilities,
   }
 else
   vim.notify("Apex LSP jar not found at: " .. apex_jar, vim.log.levels.WARN)

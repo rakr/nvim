@@ -1,108 +1,102 @@
--- Register custom parsers FIRST
-local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+-- nvim-treesitter `main` branch config (Neovim 0.12+).
+-- The main branch is a full rewrite: there is no `ensure_installed`,
+-- no built-in `highlight`/`indent`/`incremental_selection` modules.
+-- Features must be enabled explicitly via FileType autocmds.
 
-parser_config.apex = {
-  install_info = {
-    url = "https://github.com/aheber/tree-sitter-sfapex",
-    files = { "apex/src/parser.c" },
-    branch = "main",
-  },
-  filetype = "apex",
+-- 1. Register custom Salesforce parsers via the `User TSUpdate` event.
+--    This is the supported way to add parsers that aren't in the official list.
+vim.api.nvim_create_autocmd("User", {
+  pattern = "TSUpdate",
+  callback = function()
+    local parsers = require "nvim-treesitter.parsers"
+
+    parsers.apex = {
+      install_info = {
+        url = "https://github.com/aheber/tree-sitter-sfapex",
+        branch = "main",
+        location = "apex",
+      },
+    }
+
+    parsers.soql = {
+      install_info = {
+        url = "https://github.com/aheber/tree-sitter-sfapex",
+        branch = "main",
+        location = "soql",
+      },
+    }
+
+    parsers.sosl = {
+      install_info = {
+        url = "https://github.com/aheber/tree-sitter-sfapex",
+        branch = "main",
+        location = "sosl",
+      },
+    }
+  end,
+})
+
+-- 2. Configure install dir (optional — default is fine).
+require("nvim-treesitter").setup {
+  install_dir = vim.fn.stdpath "data" .. "/site",
 }
 
-parser_config.soql = {
-  install_info = {
-    url = "https://github.com/aheber/tree-sitter-sfapex",
-    files = { "soql/src/parser.c" },
-    branch = "main",
-  },
-  filetype = "soql",
+-- 3. Ensure parsers are installed (async; no-op if already present).
+local parsers_to_install = {
+  -- Core
+  "lua",
+  "vim",
+  "vimdoc",
+
+  -- Web
+  "html",
+  "css",
+  "javascript",
+  "typescript",
+  "tsx",
+
+  -- Config
+  "toml",
+  "yaml",
+  "json",
+
+  -- Salesforce
+  "apex",
+  "soql",
+  "sosl",
+}
+require("nvim-treesitter").install(parsers_to_install)
+
+-- 4. Enable highlighting + indentation per filetype.
+local filetypes_with_treesitter = {
+  "lua",
+  "vim",
+  "help", -- vimdoc
+  "html",
+  "css",
+  "javascript",
+  "typescript",
+  "tsx",
+  "typescriptreact",
+  "javascriptreact",
+  "toml",
+  "yaml",
+  "json",
+  "jsonc",
+  "apex",
+  "soql",
+  "sosl",
 }
 
-parser_config.sosl = {
-  install_info = {
-    url = "https://github.com/aheber/tree-sitter-sfapex",
-    files = { "sosl/src/parser.c" },
-    branch = "main",
-  },
-  filetype = "sosl",
-}
+-- jsonc is no longer a separate parser on main; reuse the json parser.
+vim.treesitter.language.register("json", "jsonc")
 
-local options = {
-  ensure_installed = {
-    -- Core
-    "lua",
-    "vim",
-    "vimdoc",
-
-    -- Web
-    "html",
-    "css",
-    "javascript",
-    "typescript",
-    "tsx",
-
-    -- Config
-    "toml",
-    "yaml",
-    "json",
-    "jsonc",
-
-    -- Salesforce
-    "apex",
-    "soql",
-    "sosl",
-  },
-
-  highlight = {
-    enable = true,
-    use_languagetree = true,
-  },
-  incremental_selection = {
-    enable = true,
-    keymaps = {
-      init_selection = "<CR>",
-      node_incremental = "<CR>",
-      scope_incremental = "<S-CR>",
-      node_decremental = "<BS>",
-    },
-  },
-  textobjects = {
-    select = {
-      enable = true,
-      lookahead = true,
-      keymaps = {
-        ["af"] = "@function.outer",
-        ["if"] = "@function.inner",
-        ["ac"] = "@class.outer",
-        ["ic"] = "@class.inner",
-        ["aa"] = "@parameter.outer",
-        ["ia"] = "@parameter.inner",
-      },
-    },
-    move = {
-      enable = true,
-      set_jumps = true,
-      goto_next_start = {
-        ["]f"] = "@function.outer",
-        ["]c"] = "@class.outer",
-      },
-      goto_next_end = {
-        ["]F"] = "@function.outer",
-        ["]C"] = "@class.outer",
-      },
-      goto_previous_start = {
-        ["[f"] = "@function.outer",
-        ["[c"] = "@class.outer",
-      },
-      goto_previous_end = {
-        ["[F"] = "@function.outer",
-        ["[C"] = "@class.outer",
-      },
-    },
-  },
-
-  indent = { enable = true },
-}
-
-require("nvim-treesitter.configs").setup(options)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = filetypes_with_treesitter,
+  callback = function(args)
+    -- Highlighting (provided by Neovim core).
+    pcall(vim.treesitter.start, args.buf)
+    -- Experimental treesitter-based indentation.
+    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end,
+})

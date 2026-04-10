@@ -1,3 +1,8 @@
+-- Add luarocks paths (needed for image.nvim's magick rock)
+package.path = package.path .. ";" .. vim.fn.expand "$HOME" .. "/.luarocks/share/lua/5.1/?.lua"
+package.path = package.path .. ";" .. vim.fn.expand "$HOME" .. "/.luarocks/share/lua/5.1/?/init.lua"
+package.cpath = package.cpath .. ";" .. vim.fn.expand "$HOME" .. "/.luarocks/lib/lua/5.1/?.so"
+
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
 
@@ -71,27 +76,6 @@ dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 dofile(vim.g.base46_cache .. "syntax")
 dofile(vim.g.base46_cache .. "treesitter")
-
-require("telescope").setup {
-  extensions = {
-    aerial = {
-      -- Set the width of the first two columns (the second
-      -- is relevant only when show_columns is set to 'both')
-      col1_width = 4,
-      col2_width = 30,
-      -- How to format the symbols
-      format_symbol = function(symbol_path, filetype)
-        if filetype == "json" or filetype == "yaml" then
-          return table.concat(symbol_path, ".")
-        else
-          return symbol_path[#symbol_path]
-        end
-      end,
-      -- Available modes: symbols, lines, both
-      show_columns = "both",
-    },
-  },
-}
 
 require "options"
 require "autocmds"

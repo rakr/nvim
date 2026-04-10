@@ -1,9 +1,7 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  dependencies = {
-    "nvim-treesitter/nvim-treesitter-textobjects", -- Required for text objects
-  },
-  event = { "BufReadPost", "BufNewFile" },
+  branch = "main",
+  lazy = false, -- main branch does not support lazy-loading
   build = ":TSUpdate",
   config = function()
     require "configs.treesitter"

@@ -35,6 +35,54 @@ autocmd("BufReadPost", {
   end,
 })
 
+-- Auto-reload buffers when changed externally
+vim.o.autoread = true
+autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  desc = "Reload buffer when changed externally",
+  group = vim.api.nvim_create_augroup("auto-reload", { clear = true }),
+  callback = function()
+    if vim.fn.getcmdwintype() == "" then
+      vim.cmd "checktime"
+    end
+  end,
+})
+
+-- Telescope selection highlight (base46 doesn't cover this)
+autocmd("ColorScheme", {
+  desc = "Set Telescope selection highlight",
+  group = vim.api.nvim_create_augroup("telescope-hl", { clear = true }),
+  callback = function()
+    vim.api.nvim_set_hl(0, "TelescopeSelection", { fg = "#0d1117", bg = "#b3d7ff", bold = true })
+  end,
+})
+-- also apply immediately for the current colorscheme
+vim.api.nvim_set_hl(0, "TelescopeSelection", { fg = "#0d1117", bg = "#b3d7ff", bold = true })
+
+-- Auto-switch theme based on macOS appearance
+autocmd("FocusGained", {
+  desc = "Switch theme based on macOS dark/light mode",
+  group = vim.api.nvim_create_augroup("auto-theme", { clear = true }),
+  callback = function()
+    local handle = io.popen "defaults read -g AppleInterfaceStyle 2>/dev/null"
+    if not handle then
+      return
+    end
+    local result = handle:read "*a"
+    handle:close()
+    local system_dark = result:match "Dark" ~= nil
+    local opts = require("nvconfig").base46
+    local dark_theme = "github_dark"
+    local light_theme = "blossom_light"
+    local want = system_dark and dark_theme or light_theme
+    if opts.theme ~= want then
+      opts.theme = want
+      require("base46").load_all_highlights()
+      -- Fire ColorScheme event so barbecue/navic update their highlights
+      vim.api.nvim_exec_autocmds("ColorScheme", {})
+    end
+  end,
+})
+
 -- Close certain windows with 'q'
 autocmd("FileType", {
   desc = "Close with 'q'",

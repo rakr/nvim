@@ -68,7 +68,6 @@ return {
       vim.keymap.set("n", "\\s", sf.toggle_sign, { desc = "toggle signs for code coverage" })
       vim.keymap.set("n", "<leader>tr", sf.repeat_last_tests, { desc = "repeat last test" })
       vim.keymap.set("n", "<leader>cc", sf.copy_apex_name, { desc = "copy apex name" })
-      vim.keymap.set("n", "<leader>cc", sf.copy_apex_name, { desc = "copy apex name" })
       vim.keymap.set("n", "[v", sf.uncovered_jump_backward, { desc = "jump to previous uncovered sign icon line" })
       vim.keymap.set("n", "]v", sf.uncovered_jump_forward, { desc = "jump to next uncovered sign icon line" })
     end

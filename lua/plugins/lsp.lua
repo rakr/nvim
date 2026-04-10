@@ -9,6 +9,7 @@ return {
       "json-lsp",
       "tailwindcss-language-server",
       "taplo", -- TOML LSP and formatter
+      "markdown-oxide", -- Markdown LSP (wiki-links, references, Obsidian support)
       "typescript-language-server", -- TypeScript/JavaScript LSP
       "vscode-langservers-extracted", -- Provides JSON LSP
 
